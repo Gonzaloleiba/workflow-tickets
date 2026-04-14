@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WorkFlow - Sistema de Tickets</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <aside class="sidebar">
+        <div class="logo-area">
+            <i class="fas fa-ticket-alt"></i>
+            <span>WorkFlow</span>
+        </div>
+        <nav class="menu-filtros">
+            <button class="btn-crear" id="btn-abrir-modal">
+                <i class="fas fa-plus"></i> Nuevo Ticket
+            </button>
+            <div class="divisor"></div>
+            <p class="label-sidebar">Filtrar por Estado</p>
+            <select id="filtro-estado" class="input-sidebar">
+                <option value="todos">Todos los Estados</option>
+                <option value="abierto">⚪ Abiertos</option>
+                <option value="proceso">🔵 En Proceso</option>
+                <option value="resuelto">🟢 Resueltos</option>
+            </select>
+            
+            <p class="label-sidebar">Prioridad</p>
+            <select id="filtro-prioridad" class="input-sidebar">
+                <option value="todas">Todas las Prioridades</option>
+                <option value="alta">🔴 Alta</option>
+                <option value="media">🟠 Media</option>
+                <option value="baja">🟢 Baja</option>
+            </select>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+        <header class="top-bar">
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" id="buscador" placeholder="Buscar por título, responsable o ID...">
+            </div>
+            <div class="user-profile">
+                <div class="user-info">
+                    <span class="user-name">Gonzalo Leiba</span>
+                    <span class="user-role">Administrador de Sistemas</span>
+                </div>
+                <div class="avatar">GL</div>
+            </div>
+        </header>
+
+        <section class="metrics-grid">
+            <div class="metric-card">
+                <div class="metric-icon blue"><i class="fas fa-layer-group"></i></div>
+                <div class="metric-data">
+                    <span class="m-label">Total Tickets</span>
+                    <span class="m-value" id="total-tickets">0</span>
+                </div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-icon gray"><i class="fas fa-envelope-open"></i></div>
+                <div class="metric-data">
+                    <span class="m-label">Abiertos</span>
+                    <span class="m-value" id="tickets-abiertos">0</span>
+                </div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-icon orange"><i class="fas fa-spinner fa-spin"></i></div>
+                <div class="metric-data">
+                    <span class="m-label">En Proceso</span>
+                    <span class="m-value" id="tickets-proceso">0</span>
+                </div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-icon green"><i class="fas fa-check-double"></i></div>
+                <div class="metric-data">
+                    <span class="m-label">Resueltos</span>
+                    <span class="m-value" id="tickets-resueltos">0</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="tickets-container" id="contenedor-tickets">
+            </section>
+    </main>
+
+    <div class="modal-overlay" id="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modal-titulo">Crear Nuevo Ticket</h2>
+                <button class="btn-cerrar" id="btn-cerrar-modal">&times;</button>
+            </div>
+            <form id="form-ticket">
+                <div class="form-group">
+                    <label>Título del Problema / Pedido</label>
+                    <input type="text" id="titulo" placeholder="Ej: Error en servidor de correos" required>
+                </div>
+                <div class="form-group">
+                    <label>Descripción detallada</label>
+                    <textarea id="descripcion" rows="3" placeholder="Explicá brevemente qué sucede..."></textarea>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Categoría</label>
+                        <select id="categoria">
+                            <option value="Soporte Técnico">Soporte Técnico</option>
+                            <option value="Mantenimiento">Mantenimiento</option>
+                            <option value="Recursos Humanos">Recursos Humanos</option>
+                            <option value="Administración">Administración</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Prioridad</label>
+                        <select id="prioridad">
+                            <option value="baja">Baja</option>
+                            <option value="media">Media</option>
+                            <option value="alta">Alta (Urgente)</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Responsable</label>
+                        <input type="text" id="responsable" placeholder="Nombre del encargado" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Fecha Límite (Vencimiento)</label>
+                        <input type="date" id="vencimiento" required>
+                    </div>
+                </div>
+                <button type="submit" class="btn-submit" id="btn-guardar">Publicar Ticket</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
